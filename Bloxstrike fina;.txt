@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 歐皇神話至尊盲盒 (硬性保底控制版)</title>
+    <style>
+        :root {
+            --primary: #ff4e50;
+            --dark-bg: #0b0c10;
+            --card-bg: #14161d;
+            --border-color: #222530;
+            --gold: #fbc02d;
+            --red: #eb4b4b;
+            --pink: #d32ce6;
+            --purple: #8847ff;
+            --blue: #4b69ff;
+        }
+
+        body {
+            font-family: 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            background-color: #07080b;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .user-panel {
+            display: flex;
+            align-items: center;
+        }
+
+        .balance {
+            background-color: rgba(251, 192, 45, 0.1);
+            border: 1px solid var(--gold);
+            padding: 6px 15px;
+            border-radius: 20px;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 95%;
+            margin: 20px auto;
+        }
+
+        .notice-banner {
+            background: linear-gradient(90deg, rgba(255,78,80,0.1) 0%, rgba(20,22,29,0.5) 100%);
+            border: 1px solid #ff4e5055;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            text-align: left;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .cdk-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .cdk-input {
+            background-color: #07080b;
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            width: 180px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .tab-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 5px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 78, 80, 0.2), rgba(20, 22, 29, 0.9));
+            color: var(--primary);
+        }
+
+        .config-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .config-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--gold);
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pool-group {
+            background: #0f1015;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #1c1e26;
+            text-align: left;
+        }
+
+        .pool-group-header {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skin-checkbox-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            max-height: 160px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .skin-option {
+            display: flex;
+            align-items: center;
+            background: #181a22;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid transparent;
+        }
+
+        .skin-option:hover {
+            border-color: #333;
+        }
+
+        .skin-option input { margin-right: 8px; transform: scale(1.1); }
+
+        .machine-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .pity-container {
+            background-color: #07080b;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #1f212a;
+        }
+
+        .pity-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .pity-bar-bg {
+            background-color: #222;
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .pity-bar-fill {
+            background: linear-gradient(90deg, var(--red), var(--primary));
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--red);
+        }
+
+        .roulette-viewport {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(to bottom, #101114, #07080a);
+            border: 2px solid #2d313d;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .pointer {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #ffb700;
+            z-index: 10;
+            box-shadow: 0 0 10px #ffb700;
+            transform: translateX(-50%);
+        }
+
+        .roulette-track {
+            display: flex;
+            position: absolute;
+            left: 0;
+            top: 15px;
+            height: 110px;
+            transform: translateX(0px);
+        }
+
+        .skin-card {
+            width: 120px;
+            height: 110px;
+            background: rgba(30, 33, 41, 0.4);
+            margin: 0 2px;
+            flex-shrink: 0;
+            border-bottom: 5px solid #888;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 5px;
+            box-sizing: border-box;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .skin-name {
+            font-weight: bold;
+            color: #ffffff;
+            word-break: break-word;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            line-height: 1.4;
+        }
+
+        .rarity-gold { border-bottom-color: var(--gold); background: radial-gradient(circle, rgba(102,81,18,0.3) 0%, rgba(20,22,29,0) 100%); } 
+        .rarity-red { border-bottom-color: var(--red); background: radial-gradient(circle, rgba(120,24,24,0.3) 0%, rgba(20,22,29,0) 100%); }  
+        .rarity-pink { border-bottom-color: var(--pink); background: radial-gradient(circle, rgba(99,21,105,0.3) 0%, rgba(20,22,29,0) 100%); } 
+        .rarity-purple { border-bottom-color: var(--purple); background: radial-gradient(circle, rgba(54,19,102,0.3) 0%, rgba(20,22,29,0) 100%); } 
+        .rarity-blue { border-bottom-color: var(--blue); background: radial-gradient(circle, rgba(20,40,102,0.3) 0%, rgba(20,22,29,0) 100%); }  
+
+        .skip-control {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), #d9383a);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .inventory-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .inv-item {
+            background-color: #0f1015;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+            min-height: 100px;
+        }
+
+        .inv-item-name {
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .inv-actions {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .inv-btn {
+            width: 100%;
+            font-size: 11px;
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-withdraw { background-color: var(--primary); }
+
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle, rgba(20,22,29,0.98) 0%, rgba(5,5,8,1) 100%);
+            z-index: 10000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reward-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--red);
+            margin-bottom: 30px;
+        }
+
+        .reward-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 90%;
+            margin-bottom: 40px;
+        }
+
+        .reward-card {
+            width: 150px;
+            height: 150px;
+            background-color: #1a1c24;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .reward-card-name {
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            word-break: break-word;
+            margin-top: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            z-index: 101;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CS2 歐皇神話至尊盲盒</div>
+        <div class="user-panel">
+            <button class="btn" style="background: #2b303d; padding: 5px 10px; font-size:12px; margin-right:10px;" onclick="showProbInfo()">📊 規則公示</button>
+            <div class="balance" id="balance-val">0 金幣</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="notice-banner" id="top-notice-banner">
+            ⚠️ <b>系統重要公告與服務條款：</b><br>
+            1. 本平台不含任何隨機概率，全面採用<b>「硬性保底計數器」</b>，達到指定抽數/消耗必定掉落。<br>
+            2. 背包內的所有武器飾品<b>「只供提取，不設回收」</b>，請知悉。<br>
+            3. 所有道具提取均由<b>「人工客服手動登記發貨」</b>，正常情況下會在 12 小時內完成發送。<br>
+            4. <b>戰術關刀神兵獎池（自選）：</b>最少選擇 10 個藍色、3 個紫色。藍色每多選一個 +$1，紫色每多選一個 +$2，粉色 +$5，紅色 +$13，金色 +$25。
+        </div>
+
+        <div class="cdk-section">
+            <input type="text" class="cdk-input" id="cdk-input" placeholder="輸入閒魚CDK碼">
+            <button class="btn" style="padding: 8px 15px; font-size:13px;" onclick="redeemCDK()">立即充值</button>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab active" id="tab-guns" onclick="switchMachine('guns')">🔫 精選槍械飾品機</div>
+            <div class="tab" id="tab-pink_purple" onclick="switchMachine('pink_purple')">🌸 猛藍粉紫刀槍</div>
+            <div class="tab" id="tab-swords" onclick="switchMachine('swords')">⚔️ 戰術關刀神兵</div>
+        </div>
+
+        <div class="config-box" id="custom-config-panel">
+            <div class="config-title">
+                <span>⚙️ 自選配置：「戰術關刀神兵」打勾自定武器池：</span>
+                <span id="live-cost-status" style="color: var(--gold);">當前單抽價格: 2 金幣</span>
+            </div>
+
+            <div class="pool-group" style="border-left: 4px solid var(--blue);">
+                <div class="pool-group-header" style="color: var(--blue);">
+                    <span>🔹 藍色軍規飾品 (最少 10 個，每多 1 個 +$1)</span>
+                    <span id="count-blue">已選: 0 個</span>
+                </div>
+                <div class="skin-checkbox-list" id="list-blue"></div>
+            </div>
+
+            <div class="pool-group" style="border-left: 4px solid var(--purple);">
+                <div class="pool-group-header" style="color: var(--purple);">
+                    <span>💜 紫色受限飾品 (最少 3 個，每多 1 個 +$2)</span>
+                    <span id="count-purple">已選: 0 個</span>
+                </div>
+                <div class="skin-checkbox-list" id="list-purple"></div>
+            </div>
+
+            <div class="pool-group" style="border-left: 4px solid var(--pink);">
+                <div class="pool-group-header" style="color: var(--pink);">
+                    <span>💗 粉色保密飾品 (自由挑選，每件 +$5)</span>
+                    <span id="count-pink">已選: 0 個</span>
+                </div>
+                <div class="skin-checkbox-list" id="list-pink"></div>
+            </div>
+
+            <div class="pool-group" style="border-left: 4px solid var(--red);">
+                <div class="pool-group-header" style="color: var(--red);">
+                    <span>🔴 紅色隱秘飾品 (自由挑選，每件 +$13)</span>
+                    <span id="count-red">已選: 0 個</span>
+                </div>
+                <div class="skin-checkbox-list" id="list-red"></div>
+            </div>
+
+            <div class="pool-group" style="border-left: 4px solid var(--gold);">
+                <div class="pool-group-header" style="color: var(--gold);">
+                    <span>🟡 金色罕見飾品 (自由挑選，每件 +$25)</span>
+                    <span id="count-gold">已選: 0 個</span>
+                </div>
+                <div class="skin-checkbox-list" id="list-gold"></div>
+            </div>
+        </div>
+
+        <div class="machine-box">
+            <h2 id="machine-title">精選槍械飾品機台</h2>
+            <p id="machine-cost-desc" style="color: var(--gold); font-weight: bold; margin: 0 0 10px 0;">單次抽獎：2 金幣</p>
+
+            <div class="pity-container">
+                <div class="pity-info">
+                    <span id="pity-title-text">🔴 全機台硬性保底計數器</span>
+                    <span style="color: var(--red); font-weight: bold;" id="pity-percent-text">已抽次數: 0 次</span>
+                </div>
+                <div class="pity-bar-bg">
+                    <div class="pity-bar-fill" id="pity-bar-fill"></div>
+                </div>
+                <div style="font-size:11px; color:#fbc02d; text-align:left; margin-top:5px;" id="gold-spend-status">
+                    *累計已消耗金幣: 0 / 800 (達 800 金幣必出金色飾品)
+                </div>
+            </div>
+
+            <div class="roulette-viewport">
+                <div class="pointer"></div>
+                <div class="roulette-track" id="roulette-track"></div>
+            </div>
+
+            <label class="skip-control">
+                <input type="checkbox" id="skip-animation-checkbox">
+                <span>⚡ 跳過抽獎滾輪動畫（快刷專用）</span>
+            </label>
+
+            <div class="btn-group">
+                <button class="btn" id="spin-btn-1" style="flex:1;" onclick="startSpin(1)">單抽</button>
+                <button class="btn" id="spin-btn-3" style="flex:1; background: linear-gradient(135deg, #7b1fa2, #e040fb);" onclick="startSpin(3)">三連抽</button>
+                <button class="btn" id="spin-btn-5" style="flex:1; background: linear-gradient(135deg, #ff4e50, #fbc02d);" onclick="startSpin(5)">五連抽</button>
+            </div>
+        </div>
+
+        <div class="inventory-section">
+            <h3 style="margin-top: 0; display:flex; justify-content:space-between; align-items:center;">
+                <span>🎒 臨時存儲背包</span>
+                <span style="font-size:11px; color:var(--primary); font-weight:normal;">*道具只供提取，不設回收*</span>
+            </h3>
+            <div class="inventory-grid" id="inventory-grid"></div>
+        </div>
+    </div>
+
+    <div class="fullscreen-modal" id="reward-fullscreen-modal">
+        <div class="reward-title" id="reward-title-main">🔥 恭喜獲得道具！</div>
+        <div class="reward-container" id="fullscreen-reward-container"></div>
+        <button class="btn" style="padding: 15px 50px; font-size:18px;" onclick="closeFullscreenModal()">收下道具</button>
+    </div>
+
+    <div class="modal" id="prob-modal">
+        <div class="modal-content">
+            <h3 style="text-align: center; color: var(--gold); margin-top:0;">📊 規則公示</h3>
+            <hr style="border-color: var(--border-color);">
+            <div style="font-size: 14px; line-height: 1.8; text-align: left;" id="prob-modal-text">
+                1. 若發現玩家有任何修改或不誠實的行為，全部物品將不會發送。<br><br>
+                <b>中獎機率表</b><br>
+                🔹 藍色：65.79%<br>
+                💜 紫色：20.88%<br>
+                💗 粉紅色：6.55%<br>
+                🔴 紅色：4.97%<br>
+                🟡 金色：1.81%
+            </div>
+            <button class="btn" style="width:100%; margin-top:15px;" onclick="closeProbModal()">確定</button>
+        </div>
+    </div>
+
+    <script>
+        let balance = parseInt(localStorage.getItem('cs_balance')) || 500;
+        let inventory = JSON.parse(localStorage.getItem('cs_inventory')) || [];
+        
+        let totalSpins = parseInt(localStorage.getItem('cs_total_spins')) || 0;
+        let totalGoldSpent = parseInt(localStorage.getItem('cs_gold_spent')) || 0;
+        
+        let pinkMachineSpins = parseInt(localStorage.getItem('cs_pink_machine_spins')) || 0;
+
+        const VALID_CDKS = { "CS2-TEST-10": 10, "CS2-TEST-50": 50, "CS2-TEST-100": 100, "CS2-TEST-200": 200 };
+
+        const MASTER_VISUAL_POOL = {
+            blue: [
+                { name: "FAMAS | Arctic Camo", rarity: "rarity-blue" },
+                { name: "SSG 08 | Desert Strike", rarity: "rarity-blue" },
+                { name: "Nova | Heat", rarity: "rarity-blue" },
+                { name: "P90 | BigCat", rarity: "rarity-blue" },
+                { name: "Galil AR | Irradiated", rarity: "rarity-blue" },
+                { name: "Nova | Flutter", rarity: "rarity-blue" },
+                { name: "Negev | Noctiflora", rarity: "rarity-blue" },
+                { name: "Tec-9 | Monarch", rarity: "rarity-blue" },
+                { name: "XM1014 | Lilies", rarity: "rarity-blue" },
+                { name: "AUG | Overgrowth", rarity: "rarity-blue" },
+                { name: "Negev | The Jungle", rarity: "rarity-blue" },
+                { name: "Nova | Slime", rarity: "rarity-blue" },
+                { name: "P250 | Frutiger Aero", rarity: "rarity-blue" },
+                { name: "USP-S | SpecOps", rarity: "rarity-blue" },
+                { name: "Desert Eagle | Turbo", rarity: "rarity-blue" },
+                { name: "XM1014 | Koi", rarity: "rarity-blue" },
+                { name: "MP9 | Canyon", rarity: "rarity-blue" },
+                { name: "Clock-18 | Broken TV", rarity: "rarity-blue" },
+                { name: "P90 | Database", rarity: "rarity-blue" },
+                { name: "AK-47 | Red Baron", rarity: "rarity-blue" },
+                { name: "XM1014 | Splatter", rarity: "rarity-blue" },
+                { name: "AUG | Predator", rarity: "rarity-blue" },
+                { name: "MAC-7 | Vision", rarity: "rarity-blue" },
+                { name: "Nova | Half-One", rarity: "rarity-blue" },
+                { name: "Negev | Rotary Power", rarity: "rarity-blue" }
+            ],
+            purple: [
+                { name: "FAMAS | Medic", rarity: "rarity-purple" },
+                { name: "MAC-10 | Ivory", rarity: "rarity-purple" },
+                { name: "MAC-10 | Dahila", rarity: "rarity-purple" },
+                { name: "SSG 08 | Labyrinth", rarity: "rarity-purple" },
+                { name: "Dual Berettas | Vernal", rarity: "rarity-purple" },
+                { name: "AUG | Tension", rarity: "rarity-purple" },
+                { name: "Sawed-Off | Panthers", rarity: "rarity-purple" },
+                { name: "Five-SeveN | Control", rarity: "rarity-purple" },
+                { name: "FAMAS | Wallpaper", rarity: "rarity-purple" },
+                { name: "R8 Revolver | Bloody", rarity: "rarity-purple" },
+                { name: "Galil AR | Feral", rarity: "rarity-purple" },
+                { name: "USP-S | Heated", rarity: "rarity-purple" },
+                { name: "M4A1-S | BlackOps", rarity: "rarity-purple" },
+                { name: "AK-47 | Uniki", rarity: "rarity-purple" },
+                { name: "MP9 | Paranoia", rarity: "rarity-purple" },
+                { name: "Tec-9 | Vice", rarity: "rarity-purple" },
+                { name: "Tec-9 | Striker", rarity: "rarity-purple" },
+                { name: "P250 | Pulse", rarity: "rarity-purple" },
+                { name: "AUG | Hot Rod", rarity: "rarity-purple" },
+                { name: "P250 | X-250", rarity: "rarity-purple" },
+                { name: "Tec-9 | Timeless", rarity: "rarity-purple" },
+                { name: "MAC-10 | Nailgun", rarity: "rarity-purple" },
+                { name: "Desert Eagle | Velocity", rarity: "rarity-purple" },
+                { name: "MP9 | Graffiti", rarity: "rarity-purple" },
+                { name: "Desert Eagle | Paranoia", rarity: "rarity-purple" },
+                { name: "Dual Berettas | Tension", rarity: "rarity-purple" },
+                { name: "Dual Berettas | Gilded", rarity: "rarity-purple" }
+            ],
+            pink: [
+                { name: "P250 | Zen", rarity: "rarity-pink" },
+                { name: "SG 553 | Dynasty", rarity: "rarity-pink" },
+                { name: "XM1014 | Office", rarity: "rarity-pink" },
+                { name: "Five-SeveN | X-Ray", rarity: "rarity-pink" },
+                { name: "P250 | Mindspill", rarity: "rarity-pink" },
+                { name: "USP-S | Ajax", rarity: "rarity-pink" },
+                { name: "P90 | Synthwave", rarity: "rarity-pink" },
+                { name: "Desert Eagle | Circuit", rarity: "rarity-pink" },
+                { name: "AWP | Railgun", rarity: "rarity-pink" },
+                { name: "MP9 | Choke Oil", rarity: "rarity-pink" },
+                { name: "MAC-10 | Nailgun", rarity: "rarity-pink" },
+                { name: "Desert Eagle | Velocity", rarity: "rarity-pink" },
+                { name: "AWP | Typhon", rarity: "rarity-pink" },
+                { name: "MP9 | Graffiti", rarity: "rarity-pink" },
+                { name: "Sawed-Off | Improvised", rarity: "rarity-pink" },
+                { name: "Dual Berettas | Inked", rarity: "rarity-pink" },
+                { name: "Zeus x27 | Overcharge", rarity: "rarity-pink" },
+                { name: "Glock-18 | Fade", rarity: "rarity-pink" },
+                { name: "Desert Eagle | Meicy", rarity: "rarity-pink" },
+                { name: "Glock-18 | Fuji", rarity: "rarity-pink" },
+                { name: "M4A4 | BubblePop", rarity: "rarity-pink" },
+                { name: "Gail AR| Monochrome", rarity: "rarity-pink" }
+            ],
+            red: [
+                { name: "SSG 08 | Mindpill", rarity: "rarity-red" },
+                { name: "P90 | Chromatic", rarity: "rarity-red" },
+                { name: "SSG 08 | Onyx", rarity: "rarity-red" },
+                { name: "AK-47 | Sakura", rarity: "rarity-red" },
+                { name: "M4A1-S | Retro", rarity: "rarity-red" },
+                { name: "M4A4 | B-Hop", rarity: "rarity-red" },
+                { name: "M4A1-S | Orchids", rarity: "rarity-red" },
+                { name: "M4A1-S | Phaseprint", rarity: "rarity-red" },
+                { name: "Galil AR | Irid", rarity: "rarity-red" },
+                { name: "AWP | Bird Hunt", rarity: "rarity-red" },
+                { name: "FAMAS | Mind", rarity: "rarity-red" },
+                { name: "AK-47 | Luminax", rarity: "rarity-red" }
+            ],
+            gold: [
+                { name: "Karambit | Vanilla", rarity: "rarity-gold" },
+                { name: "Karambit | Scarlet", rarity: "rarity-gold" },
+                { name: "Karambit | Noir", rarity: "rarity-gold" },
+                { name: "Karambit | Doodle", rarity: "rarity-gold" },
+                { name: "Karambit | Naval", rarity: "rarity-gold" },
+                { name: "Karambit | Tiger Stripes", rarity: "rarity-gold" },
+                { name: "Karambit | Safari", rarity: "rarity-gold" },
+                { name: "Karambit | Damascus", rarity: "rarity-gold" },
+                { name: "Karambit | Woodland", rarity: "rarity-gold" },
+                { name: "Karambit | Aurora", rarity: "rarity-gold" },
+                { name: "Karambit | Rusted", rarity: "rarity-gold" },
+                { name: "Karambit | Whiteout", rarity: "rarity-gold" },
+                { name: "Karambit | Blackwidow", rarity: "rarity-gold" },
+                { name: "Karambit | Midnight", rarity: "rarity-gold" },
+                { name: "Karambit | Violet", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Fade", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Violet", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Vanilla", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Midnight", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Safari", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Naval", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Scarlet", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Woodland", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Whiteout", rarity: "rarity-gold" },
+                { name: "Skeleton Knife | Blackwidow", rarity: "rarity-gold" },
+                { name: "Flip Knife | Safari", rarity: "rarity-gold" },
+                { name: "Flip Knife | Fade", rarity: "rarity-gold" },
+                { name: "Flip Knife | Frostbite", rarity: "rarity-gold" },
+                { name: "Flip Knife | Damascus", rarity: "rarity-gold" },
+                { name: "Flip Knife | Woodland", rarity: "rarity-gold" },
+                { name: "Flip Knife | Aurora", rarity: "rarity-gold" },
+                { name: "Flip Knife | Rusted", rarity: "rarity-gold" },
+                { name: "Flip Knife | Whiteout", rarity: "rarity-gold" },
+                { name: "Flip Knife | Blackwidow", rarity: "rarity-gold" },
+                { name: "Flip Knife | Midnight", rarity: "rarity-gold" },
+                { name: "Flip Knife | Violet", rarity: "rarity-gold" },
+                { name: "Flip Knife | Vanilla", rarity: "rarity-gold" },
+                { name: "Flip Knife | Scarlet", rarity: "rarity-gold" },
+                { name: "Flip Knife | Noir", rarity: "rarity-gold" },
+                { name: "Flip Knife | Doodle", rarity: "rarity-gold" },
+                { name: "Flip Knife | Naval", rarity: "rarity-gold" },
+                { name: "Flip Knife | Tiger Stripes", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Violet", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Vanilla", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Tiger Stripes", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Safari", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Doodle", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Naval", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Scarlet", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Woodland", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Rusted", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Whiteout", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Blackwidow", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Midnight", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Damascus", rarity: "rarity-gold" },
+                { name: "Butterfly Knife | Fade", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Woodland", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Rusted", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Whiteout", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Blackwidow", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Midnight", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Fade", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Damascus", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Violet", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Vanilla", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Safari", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Scarlet", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Doodle", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Naval", rarity: "rarity-gold" },
+                { name: "M9 Bayonet | Tiger Stripes", rarity: "rarity-gold" },
+                { name: "Stiletto Knife | Rusted", rarity: "rarity-gold" },
+                { name: "Stiletto Knife | Tiger Stripes", rarity: "rarity-gold" },
+                { name: "Stiletto Knife | Doodle", rarity: "rarity-gold" },
+                { name: "Stiletto Knife | Damascus", rarity: "rarity-gold" },
+                { name: "Stiletto Knife | Vanilla", rarity: "rarity-gold" },
+                { name: "Gut Knife | Safari", rarity: "rarity-gold" },
+                { name: "Gut Knife | Fade", rarity: "rarity-gold" },
+                { name: "Gut Knife | Frostbite", rarity: "rarity-gold" },
+                { name: "Gut Knife | Damascus", rarity: "rarity-gold" },
+                { name: "Gut Knife | Woodland", rarity: "rarity-gold" },
+                { name: "Gut Knife | Aurora", rarity: "rarity-gold" },
+                { name: "Gut Knife | Rusted", rarity: "rarity-gold" },
+                { name: "Gut Knife | Whiteout", rarity: "rarity-gold" },
+                { name: "Gut Knife | Blackwidow", rarity: "rarity-gold" },
+                { name: "Gut Knife | Midnight", rarity: "rarity-gold" },
+                { name: "Gut Knife | Violet", rarity: "rarity-gold" },
+                { name: "Gut Knife | Vanilla", rarity: "rarity-gold" },
+                { name: "Gut Knife | Scarlet", rarity: "rarity-gold" },
+                { name: "Gut Knife | Noir", rarity: "rarity-gold" },
+                { name: "Gut Knife | Doodle", rarity: "rarity-gold" },
+                { name: "Gut Knife | Naval", rarity: "rarity-gold" },
+                { name: "Gut Knife | Tiger Stripes", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Bumblebee", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Black Widow", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Smoke", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Amber Fade", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Emerald Widow", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Fade", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Agent", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Hunter", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Hellwire", rarity: "rarity-gold" },
+                { name: "Operator Gloves | Reinforced", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Meander", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Snakeskin", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Crime Scene", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Bandage", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Camouflage", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Checkers", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Carpet", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Aztec", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Taped", rarity: "rarity-gold" },
+                { name: "Hand Wraps | Hunter", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Bumblebee", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Dune", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Blackout", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Tidal", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Racer", rarity: "rarity-gold" },
+                { name: "Sports Gloves | The Ambassador", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Labyrinth", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Freshmint", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Malibu", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Imperial", rarity: "rarity-gold" },
+                { name: "Sports Gloves | Hunter", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Nomad", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Cardinal", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Gator", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Midnight Weave", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Tartan", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Cardinal Weave", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Cobra", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Leopard", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Snow Leopard", rarity: "rarity-gold" },
+                { name: "Driver Gloves | Tuxedo", rarity: "rarity-gold" }
+            ]
+        };
+
+        const ALLOWED_GUNS_POOL = {
+            blue: [
+                "AUG | Overgrowth", "Desert Eagle | Turbo", "Dual Berettas | Vernal", "Glock-18 | Broken Tv",
+                "MP9 | Canyon", "P90 | Big Cat", "P90 | Database", "Negev | Noctiflora", "Negev | Rotary Power",
+                "Negev | The Jungle", "Nova | Flutter", "Nova | Half+One", "Nova | Heat", "XM1014 | Koi",
+                "XM1014 | Lilies", "AK-47 | Red Baron", "AUG | Predator", "FAMAS | Arctic Camo",
+                "Galil AR | Irradiated", "SSG 08 | Desert Strike", "Tec-9 | Monarch"
+            ],
+            purple: [
+                "Desert Eagle | Paranoia", "Dual Berettas | Tension", "Five-SeveN | Control", "Five-SeveN | Icecap",
+                "Glock-18 | Fuji", "P250 | B-250", "P250 | Glacial", "P250 | Pulse", "Tec-9 | Striker",
+                "USP-S | Heated", "MAC-10 | Ivory", "FAMAS | Medic", "SSG 08 | Labyrinth", "Dual Berettas | Choking Hazard",
+                "MAC-10 | Daisies", "MAG-7 | Vision 7", "XM1014 | Abstract"
+            ],
+            pink: [
+                "Desert Eagle | Mercy", "Desert Eagle | Permafrost", "P250 | Mindspill", "AWP | Typhon",
+                "AK-47 | PinPoint", "AUG | Hot Rod", "Galil AR | Monochrome", "M4A1-S | BlackOps",
+                "SG 553 | Dynasty", "SG 553 | Frostline"
+            ],
+            red: [
+                "M4A1-S | Retro", "M4A4 | B-Hop", "Galil AR | Irid"
+            ]
+        };
+
+        const MACHINES = {
+            guns: { title: "精選槍械飾品機台", cost: 2, isCustom: false },
+            pink_purple: { title: "🌸 猛藍粉紫刀槍", cost: 4, isCustom: false },
+            swords: { title: "⚔️ 戰術關刀神兵機台", cost: 2, isCustom: true }
+        };
+
+        let swordsSelectedPool = { blue: [], purple: [], pink: [], red: [], gold: [] };
+        let currentMachine = 'guns';
+        let currentSingleCost = 2;
+        let isSpinning = false;
+
+        function updateUI() {
+            document.getElementById('balance-val').innerText = balance + " 金幣";
+            if (currentMachine === 'pink_purple') {
+                document.getElementById('pity-title-text').innerText = "🌸 保底進度控制系統";
+                document.getElementById('pity-percent-text').innerText = `當前粉紫抽數: ${pinkMachineSpins}次`;
+                document.getElementById('gold-spend-status').innerText = `*累計金幣消耗: ${totalGoldSpent} / 800 (滿 800 金幣必出金色神爪)`;
+                const goldPercent = Math.min((totalGoldSpent / 800) * 100, 100).toFixed(0);
+                document.getElementById('pity-bar-fill').style.width = goldPercent + '%';
+            } else if (currentMachine === 'swords') {
+                document.getElementById('pity-title-text').innerText = "⚔️ 自選神兵池：硬性保底機制同主機台";
+                document.getElementById('pity-percent-text').innerText = `當前總抽數: ${totalSpins}次`;
+                document.getElementById('gold-spend-status').innerText = `*累計金幣消耗: ${totalGoldSpent} / 800 (滿 800 金幣必出金色自選獎勵)`;
+                const goldPercent = Math.min((totalGoldSpent / 800) * 100, 100).toFixed(0);
+                document.getElementById('pity-bar-fill').style.width = goldPercent + '%';
+            } else {
+                document.getElementById('pity-title-text').innerText = "🔴 全機台硬性保底計數器";
+                document.getElementById('pity-percent-text').innerText = `已抽次數: ${totalSpins} 次`;
+                document.getElementById('gold-spend-status').innerText = `*累計已消耗金幣: ${totalGoldSpent} / 800 (達 800 金幣必出金色飾品)`;
+                const goldPercent = Math.min((totalGoldSpent / 800) * 100, 100).toFixed(0);
+                document.getElementById('pity-bar-fill').style.width = goldPercent + '%';
+            }
+            localStorage.setItem('cs_balance', balance);
+            localStorage.setItem('cs_inventory', JSON.stringify(inventory));
+            localStorage.setItem('cs_total_spins', totalSpins);
+            localStorage.setItem('cs_gold_spent', totalGoldSpent);
+            localStorage.setItem('cs_pink_machine_spins', pinkMachineSpins);
+            renderInventory();
+        }
+
+        function switchMachine(type) {
+            if (isSpinning) return;
+            currentMachine = type;
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`tab-${type}`).classList.add('active');
+
+            const m = MACHINES[type];
+            document.getElementById('machine-title').innerText = m.title;
+            document.getElementById('spin-btn-1').innerText = `單抽 ($${m.cost})`;
+            document.getElementById('spin-btn-3').innerText = `三連抽 ($${m.cost * 3})`;
+            document.getElementById('spin-btn-5').innerText = `五連抽 ($${m.cost * 5})`;
+
+            const configPanel = document.getElementById('custom-config-panel');
+            if (m.isCustom) {
+                configPanel.style.display = 'block';
+                calculateSwordsCost();
+            } else {
+                configPanel.style.display = 'none';
+                currentSingleCost = m.cost;
+                document.getElementById('machine-cost-desc').innerText = `單次抽獎：${currentSingleCost} 金幣`;
+            }
+            updateUI();
+        }
+
+        function initSwordsConfigPanel() {
+            const rarities = ['blue', 'purple', 'pink', 'red', 'gold'];
+            rarities.forEach(rarity => {
+                const container = document.getElementById(`list-${rarity}`);
+                container.innerHTML = '';
+                MASTER_VISUAL_POOL[rarity].forEach((skin, index) => {
+                    const label = document.createElement('label');
+                    label.className = 'skin-option';
+                    label.innerHTML = `<input type="checkbox" data-rarity="${rarity}" data-name="${skin.name}"> <span>${skin.name}</span>`;
+                    label.querySelector('input').addEventListener('change', (e) => {
+                        const name = e.target.getAttribute('data-name');
+                        if (e.target.checked) {
+                            swordsSelectedPool[rarity].push(name);
+                        } else {
+                            swordsSelectedPool[rarity] = swordsSelectedPool[rarity].filter(n => n !== name);
+                        }
+                        document.getElementById(`count-${rarity}`).innerText = `已選: ${swordsSelectedPool[rarity].length} 個`;
+                        calculateSwordsCost();
+                    });
+                    container.appendChild(label);
+                });
+            });
+        }
+
+        function calculateSwordsCost() {
+            let cost = 2;
+            const bLen = swordsSelectedPool.blue.length;
+            if (bLen > 10) cost += (bLen - 10) * 1;
+            const pLen = swordsSelectedPool.purple.length;
+            if (pLen > 3) cost += (pLen - 3) * 2;
+            cost += swordsSelectedPool.pink.length * 5;
+            cost += swordsSelectedPool.red.length * 13;
+            cost += swordsSelectedPool.gold.length * 25;
+            currentSingleCost = cost;
+
+            document.getElementById('live-cost-status').innerText = `當前單抽價格: ${currentSingleCost} 金幣`;
+            document.getElementById('machine-cost-desc').innerText = `單次抽獎：${currentSingleCost} 金幣`;
+            document.getElementById('spin-btn-1').innerText = `單抽 ($${currentSingleCost})`;
+            document.getElementById('spin-btn-3').innerText = `三連抽 ($${currentSingleCost * 3})`;
+            document.getElementById('spin-btn-5').innerText = `五連抽 ($${currentSingleCost * 5})`;
+        }
+
+        function redeemCDK() {
+            const input = document.getElementById('cdk-input').value.trim();
+            if (VALID_CDKS[input]) {
+                const amount = VALID_CDKS[input];
+                balance += amount;
+                alert(`🎉 兌換成功！已成功充值 ${amount} 金幣。`);
+                delete VALID_CDKS[input];
+                document.getElementById('cdk-input').value = "";
+                updateUI();
+            } else {
+                alert("❌ 無效的 CDK，或該代碼已被使用。");
+            }
+        }
+
+        function getFairVisualSkin() {
+            let r = Math.random() * 100;
+            let targetRarity = 'blue';
+            if (currentMachine === 'pink_purple') {
+                if (r < 25.0) targetRarity = 'pink';
+                else if (r < 60.0) targetRarity = 'purple';
+                else targetRarity = 'blue';
+            } else {
+                if (r < 10.0) targetRarity = 'gold';
+                else if (r < 20.0) targetRarity = 'red';
+                else if (r < 35.0) targetRarity = 'pink';
+                else if (r < 60.0) targetRarity = 'purple';
+                else targetRarity = 'blue';
+            }
+            const pool = MASTER_VISUAL_POOL[targetRarity];
+            const item = pool[Math.floor(Math.random() * pool.length)];
+            return { name: item.name, rarity: item.rarity };
+        }
+
+        function generateRewardItem() {
+            if (currentMachine === 'swords') {
+                if (swordsSelectedPool.blue.length < 10 || swordsSelectedPool.purple.length < 3) {
+                    alert("❌ 戰術關刀自選機台配置不合法！\n藍色軍規最少選擇10個，紫色受限最少選擇3個！請先去上方勾選配置。");
+                    return null;
+                }
+            }
+
+            let selectedRarity = 'blue';
+
+            if (currentMachine === 'pink_purple') {
+                let triggerPink = false;
+                let triggerPurple = false;
+
+                if (pinkMachineSpins === 14 || pinkMachineSpins === 30) {
+                    triggerPink = true;
+                } else if (pinkMachineSpins > 30 && (pinkMachineSpins - 30) % 20 === 0) {
+                    triggerPink = true;
+                }
+
+                if (!triggerPink) {
+                    if (pinkMachineSpins === 2 || pinkMachineSpins === 9 || pinkMachineSpins === 19 || pinkMachineSpins === 25) {
+                        triggerPurple = true;
+                    } else if (pinkMachineSpins > 25 && (pinkMachineSpins - 25) % 10 === 0) {
+                        triggerPurple = true;
+                    }
+                }
+
+                if (triggerPink) {
+                    selectedRarity = 'pink';
+                } else if (triggerPurple) {
+                    selectedRarity = 'purple';
+                } else {
+                    selectedRarity = 'blue';
+                }
+
+            } else {
+                let triggerRed = (totalSpins % 70 === 0);
+                let triggerPinkStandard = (totalSpins % 30 === 0);
+                let triggerPurpleStandard = (totalSpins % 13 === 0);
+
+                if (triggerRed) {
+                    selectedRarity = 'red';
+                } else if (triggerPinkStandard) {
+                    selectedRarity = 'pink';
+                } else if (triggerPurpleStandard) {
+                    selectedRarity = 'purple';
+                } else {
+                    selectedRarity = 'blue';
+                }
+            }
+
+            if (totalGoldSpent >= 800) {
+                selectedRarity = 'gold';
+                totalGoldSpent -= 800;
+            }
+
+            let finalName = "";
+            if (currentMachine === 'swords') {
+                let currentPool = swordsSelectedPool[selectedRarity];
+                if (!currentPool || currentPool.length === 0) {
+                    if (selectedRarity === 'gold') {
+                        finalName = "★ Karambit | Vanilla";
+                    } else {
+                        let fallbackRarity = 'blue';
+                        if (swordsSelectedPool[fallbackRarity].length === 0) fallbackRarity = 'purple';
+                        let fbPool = swordsSelectedPool[fallbackRarity];
+                        finalName = fbPool[Math.floor(Math.random() * fbPool.length)];
+                        selectedRarity = fallbackRarity;
+                    }
+                } else {
+                    finalName = currentPool[Math.floor(Math.random() * currentPool.length)];
+                }
+            } else if (currentMachine === 'guns') {
+                let allowedList = ALLOWED_GUNS_POOL[selectedRarity];
+                if (!allowedList || allowedList.length === 0) {
+                    allowedList = ALLOWED_GUNS_POOL['blue'];
+                    selectedRarity = 'blue';
+                }
+                finalName = allowedList[Math.floor(Math.random() * allowedList.length)];
+            } else {
+                let ownedPool = MASTER_VISUAL_POOL[selectedRarity];
+                if (!ownedPool || ownedPool.length === 0) {
+                    ownedPool = MASTER_VISUAL_POOL['blue'];
+                    selectedRarity = 'blue';
+                }
+                finalName = ownedPool[Math.floor(Math.random() * ownedPool.length)].name;
+            }
+
+            let mappedRarityClass = `rarity-${selectedRarity}`;
+            return { name: finalName, rarity: mappedRarityClass };
+        }
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = `skin-card ${item.rarity}`;
+            card.innerHTML = `<div class="skin-name">${item.name}</div>`;
+            return card;
+        }
+
+        function startSpin(count) {
+            if (isSpinning) return;
+            if (currentMachine === 'swords') {
+                if (swordsSelectedPool.blue.length < 10 || swordsSelectedPool.purple.length < 3) {
+                    alert("❌ 戰術關刀自選機台配置不合法！\n藍色軍規最少選擇10個，紫色受限最少選擇3個！請先去上方勾選配置。");
+                    return;
+                }
+            }
+
+            let requiredCost = currentSingleCost * count;
+            if (balance < requiredCost) {
+                alert(`❌ 餘額不足！本次抽獎需要 ${requiredCost} 金幣，當前僅有 ${balance} 金幣，請先前往閒魚購買CDK充值。`);
+                return;
+            }
+
+            balance -= requiredCost;
+            isSpinning = true;
+            document.getElementById('spin-btn-1').disabled = true;
+            document.getElementById('spin-btn-3').disabled = true;
+            document.getElementById('spin-btn-5').disabled = true;
+
+            let finalRewards = [];
+            for (let c = 0; c < count; c++) {
+                totalSpins++;
+                pinkMachineSpins++;
+                totalGoldSpent += currentSingleCost;
+                let item = generateRewardItem();
+                finalRewards.push(item);
+                inventory.push({ id: Date.now() + "_" + Math.random(), name: item.name, rarity: item.rarity });
+            }
+
+            const skipAnim = document.getElementById('skip-animation-checkbox').checked;
+            if (skipAnim) {
+                updateUI();
+                showFullscreenReward(finalRewards);
+                isSpinning = false;
+                document.getElementById('spin-btn-1').disabled = false;
+                document.getElementById('spin-btn-3').disabled = false;
+                document.getElementById('spin-btn-5').disabled = false;
+                return;
+            }
+
+            const track = document.getElementById('roulette-track');
+            track.innerHTML = '';
+            track.style.transition = 'none';
+            track.style.transform = 'translateX(0px)';
+
+            let winIndex = 28;
+            let finalShowSkin = finalRewards[finalRewards.length - 1];
+
+            for (let i = 0; i < 38; i++) {
+                if (i === winIndex) {
+                    track.appendChild(createCard(finalShowSkin));
+                } else {
+                    track.appendChild(createCard(getFairVisualSkin()));
+                }
+            }
+
+            setTimeout(() => {
+                const cards = track.querySelectorAll('.skin-card');
+                const targetCard = cards[winIndex];
+                const viewport = document.querySelector('.roulette-viewport');
+                if (targetCard && viewport) {
+                    const cardWidth = targetCard.offsetWidth + 4;
+                    const viewportWidth = viewport.offsetWidth;
+                    const targetOffset = (winIndex * cardWidth) + (cardWidth / 2) - (viewportWidth / 2);
+                    track.style.transition = 'transform 3.5s cubic-bezier(0.1, 0.9, 0.1, 1)';
+                    track.style.transform = `translateX(-${targetOffset}px)`;
+                } else {
+                    track.style.transition = 'transform 3.5s ease-out';
+                    track.style.transform = `translateX(-2500px)`;
+                }
+            }, 50);
+
+            setTimeout(() => {
+                updateUI();
+                showFullscreenReward(finalRewards);
+                isSpinning = false;
+                document.getElementById('spin-btn-1').disabled = false;
+                document.getElementById('spin-btn-3').disabled = false;
+                document.getElementById('spin-btn-5').disabled = false;
+            }, 3700);
+        }
+
+        function renderInventory() {
+            const grid = document.getElementById('inventory-grid');
+            grid.innerHTML = '';
+            if (inventory.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; color:#666; font-size:12px; padding:20px 0;">背包空空如也，快去抽獎吧！</div>`;
+                return;
+            }
+            inventory.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'inv-item';
+                div.innerHTML = `
+                    <div class="inv-item-name ${item.rarity}">${item.name}</div>
+                    <div class="inv-actions">
+                        <button class="inv-btn btn-withdraw" onclick="withdrawItem('${item.id}', '${item.name}')">申請提取</button>
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function withdrawItem(id, name) {
+            inventory = inventory.filter(x => x.id !== id);
+            updateUI();
+            alert(`提領申請成功！請複製抽中道具：\n「${name}」\n前往聯絡客服，正常會在12小時內手動發貨！`);
+        }
+
+        function showFullscreenReward(skins) {
+            const modal = document.getElementById('reward-fullscreen-modal');
+            const container = document.getElementById('fullscreen-reward-container');
+            container.innerHTML = '';
+
+            if (currentMachine === 'pink_purple') {
+                document.getElementById('reward-title-main').style.color = "var(--pink)";
+            } else {
+                document.getElementById('reward-title-main').style.color = "var(--red)";
+            }
+
+            skins.forEach((skin, idx) => {
+                const card = document.createElement('div');
+                card.className = `reward-card ${skin.rarity}`;
+                card.innerHTML = `
+                    <div style="font-size:10px; color:#aaa;">第 ${idx + 1} 抽</div>
+                    <div class="reward-card-name">${skin.name}</div>
+                `;
+                container.appendChild(card);
+            });
+            modal.style.display = 'flex';
+        }
+
+        function closeFullscreenModal() {
+            document.getElementById('reward-fullscreen-modal').style.display = 'none';
+        }
+
+        function showProbInfo() { document.getElementById('prob-modal').style.display = 'flex'; }
+        function closeProbModal() { document.getElementById('prob-modal').style.display = 'none'; }
+
+        initSwordsConfigPanel();
+        switchMachine('guns');
+    </script>
+</body>
+</html>
